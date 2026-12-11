@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 // ============================================================
 // 个人信息配置区 —— 所有内容根据简历填写，替换信息时改这里即可
 // SEO 标题/描述见 app/layout.tsx
@@ -8,48 +12,94 @@ const profile = {
   title: "运维 / SRE / 大数据运维实习生",
   location: "中国 · 大连",
   tagline: "专注运维与 SRE，让系统稳定可靠地运行",
-  avatarText: "胡",
-  intro: [
-    "你好，我是胡宏励，一名运维 / SRE / 大数据运维方向的实习生，目前就读于大连海洋大学，生活在大连。",
-    "我熟悉 Linux 系统与常用运维命令，了解 Docker、Kubernetes 容器化部署，接触过 Redis、Kafka、Spark Streaming 等数据与中间件技术，也在持续补全自动化运维方面的知识。",
-    "我喜欢把实验和排错过程整理成文档，沉淀可复用的经验，期待在实践中不断成长。",
-  ],
-  skills: [
-    { name: "Linux 系统与运维", detail: "环境搭建 / 日志查看 / 进程与网络排查" },
-    { name: "Shell / Ansible", detail: "脚本基础与自动化配置管理" },
-    { name: "Docker", detail: "镜像构建 / 容器运行 / 端口与数据卷" },
-    { name: "Kubernetes", detail: "Pod / Deployment / Service / ConfigMap" },
-    { name: "Redis / MySQL", detail: "数据结构与持久化 / SQL 与索引优化" },
-    { name: "Kafka / Spark Streaming", detail: "消息队列与流式数据处理基础" },
-    { name: "Python / Git / WSL", detail: "开发基础与工具链" },
-    { name: "红帽 Linux 初级认证", detail: "已持有" },
-  ],
-  projects: [
-    {
-      title: "基于 Docker + K8s 的服务部署与环境管理实践",
-      description: "在 WSL/Linux 环境下搭建实验环境，使用 Docker 完成应用镜像打包与容器化部署；通过 Kubernetes 部署多实例应用，配置 Deployment 与 Service，理解副本伸缩与服务暴露流程，并整理部署文档与常见问题记录。",
-      tags: ["Linux", "Docker", "Kubernetes", "Shell", "Git"],
-    },
-    {
-      title: "Kafka + Spark Streaming 流式数据处理管道",
-      description: "搭建消息队列与流式处理链路，完成数据从采集、传输到处理的基础流程：Kafka 负责消息收发，Spark Streaming 进行流式计算与结果输出，并记录链路调试与故障排查过程。",
-      tags: ["Kafka", "Spark Streaming", "Python", "Linux"],
-    },
-  ],
-  education: {
-    school: "大连海洋大学",
-    major: "计算机类专业 · 本科",
-    period: "2024/09 - 2028/06",
-    courses: "主修课程：Linux 操作系统、计算机网络、数据库原理、数据结构、操作系统、分布式基础",
-    note: "2028 届本科在读（2024.09 入学，预计 2028.06 毕业）；政治面貌：团员",
-  },
   email: "599336220@qq.com",
   phone: "13755259714",
   socials: [{ label: "GitHub", href: "https://github.com/Hu9714" }],
   copyright: "胡宏励",
 };
 
+// 技能按运维层次分组（突出岗位相关能力）
+const skillGroups = [
+  {
+    title: "系统与基础",
+    icon: "◈",
+    desc: "Linux 根基与自动化",
+    items: [
+      { name: "Linux 系统与运维", detail: "环境搭建 / 日志查看 / 进程与网络排查" },
+      { name: "Shell / Ansible", detail: "脚本基础与自动化配置管理" },
+      { name: "红帽 Linux 认证", detail: "RHCSA 已持有" },
+    ],
+  },
+  {
+    title: "容器与编排",
+    icon: "▦",
+    desc: "云原生部署能力",
+    items: [
+      { name: "Docker", detail: "镜像构建 / 容器运行 / 端口与数据卷" },
+      { name: "Kubernetes", detail: "Pod / Deployment / Service / ConfigMap" },
+    ],
+  },
+  {
+    title: "数据与中间件",
+    icon: "◇",
+    desc: "数据链路与存储",
+    items: [
+      { name: "Redis / MySQL", detail: "数据结构与持久化 / SQL 与索引优化" },
+      { name: "Kafka / Spark Streaming", detail: "消息队列与流式数据处理基础" },
+      { name: "Python / Git / WSL", detail: "开发基础与工具链" },
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: "基于 Docker + K8s 的服务部署与环境管理实践",
+    description:
+      "在 WSL/Linux 环境下搭建实验环境，使用 Docker 完成应用镜像打包与容器化部署；通过 Kubernetes 部署多实例应用，配置 Deployment 与 Service，理解副本伸缩与服务暴露流程，并整理部署文档与常见问题记录。",
+    tags: ["Linux", "Docker", "Kubernetes", "Shell", "Git"],
+    images: [
+      { src: "/images/redis-lab.png", alt: "Linux 环境下的服务部署实验截图" },
+    ],
+  },
+  {
+    title: "Kafka + Spark Streaming 流式数据处理管道",
+    description:
+      "搭建消息队列与流式处理链路，完成数据从采集、传输到处理的基础流程：Kafka 负责消息收发，Spark Streaming 进行流式计算与结果输出，并记录链路调试与故障排查过程。",
+    tags: ["Kafka", "Spark Streaming", "Python", "Linux"],
+    images: [
+      { src: "/images/kafka-lab.png", alt: "Kafka 生产者消费者实验截图" },
+    ],
+  },
+];
+
+const certifications = [
+  {
+    name: "Red Hat Certified System Administrator (RHCSA)",
+    issuer: "Red Hat",
+    date: "2026-04-29",
+    id: "260-056-148",
+    image: "/images/rhcsa-cert.png",
+    verify: "https://www.credly.com/badges/e3a661ae-1b26-418e-adf7-3aa2af6faa3f",
+  },
+];
+
+const intro = [
+  "你好，我是胡宏励，一名运维 / SRE / 大数据运维方向的实习生，目前就读于大连海洋大学，生活在大连。",
+  "我熟悉 Linux 系统与常用运维命令，了解 Docker、Kubernetes 容器化部署，接触过 Redis、Kafka、Spark Streaming 等数据与中间件技术，也在持续补全自动化运维方面的知识。",
+  "我喜欢把实验和排错过程整理成文档，沉淀可复用的经验，期待在实践中不断成长。",
+];
+
+const education = {
+  school: "大连海洋大学",
+  major: "计算机类专业 · 本科",
+  period: "2024/09 - 2028/06",
+  courses: "主修课程：Linux 操作系统、计算机网络、数据库原理、数据结构、操作系统、分布式基础",
+  note: "2028 届本科在读（2024.09 入学，预计 2028.06 毕业）；政治面貌：团员",
+};
+
 export default function Home() {
+  const [lightbox, setLightbox] = useState<string | null>(null);
+
   return (
     <>
       <nav className="nav" aria-label="主导航">
@@ -59,6 +109,7 @@ export default function Home() {
             <a href="#about">关于</a>
             <a href="#skills">技能</a>
             <a href="#projects">项目</a>
+            <a href="#certs">证书</a>
             <a href="#education">教育</a>
             <a href="#contact">联系</a>
           </div>
@@ -68,7 +119,14 @@ export default function Home() {
       <main>
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="container hero-inner">
-            <div className="avatar" aria-hidden="true">{profile.avatarText}</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/avatar.png"
+              alt={profile.name}
+              className="avatar-photo"
+              width={112}
+              height={112}
+            />
             <p className="eyebrow">{profile.title} · {profile.location}</p>
             <h1 id="hero-title">{profile.tagline}</h1>
             <p className="hero-sub">
@@ -85,7 +143,7 @@ export default function Home() {
           <div className="container">
             <h2 id="about-title" className="section-title">关于我</h2>
             <div className="about-text">
-              {profile.intro.map((paragraph, index) => (
+              {intro.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
@@ -95,11 +153,24 @@ export default function Home() {
         <section id="skills" className="section section-soft" aria-labelledby="skills-title">
           <div className="container">
             <h2 id="skills-title" className="section-title">专业技能</h2>
-            <div className="skill-grid">
-              {profile.skills.map((skill) => (
-                <article className="skill-card" key={skill.name}>
-                  <h3>{skill.name}</h3>
-                  <p>{skill.detail}</p>
+            <div className="skill-groups">
+              {skillGroups.map((group) => (
+                <article className="skill-group" key={group.title}>
+                  <div className="group-head">
+                    <span className="group-icon" aria-hidden="true">{group.icon}</span>
+                    <div>
+                      <h3>{group.title}</h3>
+                      <p className="group-desc">{group.desc}</p>
+                    </div>
+                  </div>
+                  <ul className="group-items">
+                    {group.items.map((item) => (
+                      <li key={item.name}>
+                        <span className="item-name">{item.name}</span>
+                        <span className="item-detail">{item.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
@@ -110,7 +181,7 @@ export default function Home() {
           <div className="container">
             <h2 id="projects-title" className="section-title">项目经历</h2>
             <div className="project-list">
-              {profile.projects.map((project) => (
+              {projects.map((project) => (
                 <article className="project-card" key={project.title}>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
@@ -119,28 +190,84 @@ export default function Home() {
                       <span className="tag" key={tag}>{tag}</span>
                     ))}
                   </div>
+                  {project.images.length > 0 && (
+                    <div className="project-images">
+                      {project.images.map((image) => (
+                        <button
+                          type="button"
+                          className="image-thumb"
+                          key={image.src}
+                          onClick={() => setLightbox(image.src)}
+                          aria-label={`放大查看：${image.alt}`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={image.src} alt={image.alt} loading="lazy" />
+                          <span className="zoom-hint">点击放大</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="education" className="section section-soft" aria-labelledby="education-title">
+        <section id="certs" className="section section-soft" aria-labelledby="certs-title">
+          <div className="container">
+            <h2 id="certs-title" className="section-title">证书与资质</h2>
+            <div className="cert-grid">
+              {certifications.map((cert) => (
+                <article className="cert-card" key={cert.id}>
+                  <button
+                    type="button"
+                    className="cert-thumb"
+                    onClick={() => setLightbox(cert.image)}
+                    aria-label={`放大查看 ${cert.name} 证书`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={cert.image} alt={cert.name} loading="lazy" />
+                    <span className="zoom-hint">点击查看大图</span>
+                  </button>
+                  <div className="cert-info">
+                    <span className="cert-badge">已获得</span>
+                    <h3>{cert.name}</h3>
+                    <dl className="cert-meta">
+                      <div><dt>签发机构</dt><dd>{cert.issuer}</dd></div>
+                      <div><dt>签发日期</dt><dd>{cert.date}</dd></div>
+                      <div><dt>证书编号</dt><dd>{cert.id}</dd></div>
+                    </dl>
+                    <a
+                      className="cert-verify"
+                      href={cert.verify}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      官方验证 ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="education" className="section" aria-labelledby="education-title">
           <div className="container">
             <h2 id="education-title" className="section-title">教育经历</h2>
             <article className="edu-card">
               <div className="edu-head">
-                <h3>{profile.education.school}</h3>
-                <span className="edu-period">{profile.education.period}</span>
+                <h3>{education.school}</h3>
+                <span className="edu-period">{education.period}</span>
               </div>
-              <p className="edu-major">{profile.education.major}</p>
-              <p>{profile.education.courses}</p>
-              <p className="edu-note">{profile.education.note}</p>
+              <p className="edu-major">{education.major}</p>
+              <p>{education.courses}</p>
+              <p className="edu-note">{education.note}</p>
             </article>
           </div>
         </section>
 
-        <section id="contact" className="section" aria-labelledby="contact-title">
+        <section id="contact" className="section section-soft" aria-labelledby="contact-title">
           <div className="container">
             <h2 id="contact-title" className="section-title">联系我</h2>
             <p className="contact-intro">欢迎交流运维、SRE 与数据处理相关的话题，或聊聊技术学习与成长。</p>
@@ -169,6 +296,28 @@ export default function Home() {
           <p>© {new Date().getFullYear()} {profile.copyright} · Built with Next.js</p>
         </div>
       </footer>
+
+      {lightbox && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="图片预览"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={() => setLightbox(null)}
+            aria-label="关闭预览"
+          >
+            ×
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={lightbox} alt="预览大图" onClick={(e) => e.stopPropagation()} />
+          <p className="lightbox-hint">点击空白处或 × 关闭</p>
+        </div>
+      )}
     </>
   );
 }
