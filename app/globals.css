@@ -327,6 +327,52 @@ a:hover {
   font-weight: 600;
 }
 
+/* ========== 教育经历 ========== */
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+}
+
+.edu-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.edu-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.edu-period {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.edu-major {
+  color: var(--text) !important;
+  font-weight: 600;
+  margin: 0 0 12px !important;
+}
+
+.edu-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+}
+
+.edu-note {
+  font-size: 0.88rem !important;
+  margin-top: 12px !important;
+}
+
 /* ========== 联系 ========== */
 .contact-intro {
   color: var(--text-muted);
