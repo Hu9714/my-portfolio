@@ -22,7 +22,7 @@ const profile = {
 const skillGroups = [
   {
     title: "系统与基础",
-    icon: "◈",
+    code: "01",
     desc: "Linux 根基与自动化",
     items: [
       { name: "Linux 系统与运维", detail: "环境搭建 / 日志查看 / 进程与网络排查" },
@@ -32,7 +32,7 @@ const skillGroups = [
   },
   {
     title: "容器与编排",
-    icon: "▦",
+    code: "02",
     desc: "云原生部署能力",
     items: [
       { name: "Docker", detail: "镜像构建 / 容器运行 / 端口与数据卷" },
@@ -41,7 +41,7 @@ const skillGroups = [
   },
   {
     title: "数据与中间件",
-    icon: "◇",
+    code: "03",
     desc: "数据链路与存储",
     items: [
       { name: "Redis / MySQL", detail: "数据结构与持久化 / SQL 与索引优化" },
@@ -118,24 +118,60 @@ export default function Home() {
 
       <main>
         <section id="home" className="hero" aria-labelledby="hero-title">
-          <div className="container hero-inner">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/avatar.png"
-              alt={profile.name}
-              className="avatar-photo"
-              width={112}
-              height={112}
-            />
-            <p className="eyebrow">{profile.title} · {profile.location}</p>
-            <h1 id="hero-title">{profile.tagline}</h1>
-            <p className="hero-sub">
-              我是 <strong>{profile.name}</strong>，一名{profile.title}，专注于基础设施与数据链路的稳定可靠。
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#projects">查看项目</a>
-              <a className="btn btn-ghost" href="#contact">联系我</a>
+          <div className="container hero-grid">
+            <div className="hero-intro">
+              <div className="hero-identity">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/avatar.png"
+                  alt={profile.name}
+                  className="avatar-photo"
+                  width={92}
+                  height={92}
+                />
+                <div className="identity-lines">
+                  <p className="identity-handle">hulongli</p>
+                  <p className="identity-role">{profile.title}</p>
+                </div>
+              </div>
+              <h1 id="hero-title">{profile.tagline}</h1>
+              <p className="hero-sub">
+                把服务器、容器和数据管道照顾好，是我最擅长的事。目前在大连海洋大学读书，也在真实项目里持续练习。
+              </p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#projects">看我做过什么</a>
+                <a className="btn btn-ghost" href="#contact">聊聊</a>
+              </div>
             </div>
+
+            <aside className="status-card" aria-label="个人状态概览">
+              <div className="status-top">
+                <span className="status-dot" aria-hidden="true"></span>
+                <span className="status-state">可用 · 寻找实习机会</span>
+              </div>
+              <dl className="status-list">
+                <div className="status-row">
+                  <dt>whoami</dt>
+                  <dd>{profile.name} / hulongli</dd>
+                </div>
+                <div className="status-row">
+                  <dt>base</dt>
+                  <dd>{profile.location}</dd>
+                </div>
+                <div className="status-row">
+                  <dt>focus</dt>
+                  <dd>Linux · K8s · 流式数据</dd>
+                </div>
+                <div className="status-row">
+                  <dt>cert</dt>
+                  <dd><span className="verified-mark" aria-hidden="true">✓</span> RHCSA 已认证</dd>
+                </div>
+              </dl>
+              <div className="status-foot">
+                <span>uptime</span>
+                <span>持续学习中</span>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -157,12 +193,10 @@ export default function Home() {
               {skillGroups.map((group) => (
                 <article className="skill-group" key={group.title}>
                   <div className="group-head">
-                    <span className="group-icon" aria-hidden="true">{group.icon}</span>
-                    <div>
-                      <h3>{group.title}</h3>
-                      <p className="group-desc">{group.desc}</p>
-                    </div>
+                    <span className="group-icon" aria-hidden="true">{group.code}</span>
+                    <h3>{group.title}</h3>
                   </div>
+                  <p className="group-desc">{group.desc}</p>
                   <ul className="group-items">
                     {group.items.map((item) => (
                       <li key={item.name}>

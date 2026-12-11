@@ -1,18 +1,20 @@
-/* ============ 主题变量（现代简约 · 固定亮色） ============ */
+/* ============ 主题变量 · 系统档案（固定亮色） ============ */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --bg-soft: #f7f8fa;
+  --bg: #fcfcfb;
+  --bg-soft: #f5f6f4;
   --surface: #ffffff;
-  --text: #181b20;
-  --text-muted: #5c6675;
-  --border: #e6e9ee;
+  --text: #1a2029;
+  --text-muted: #5a6675;
+  --border: #e3e8ef;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: #eef4ff;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
-  --radius: 14px;
-  --max-width: 800px;
+  --status-green: #1a7f5a;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  --radius: 12px;
+  --max-width: 880px;
 }
 
 /* ============ 基础重置 ========== */
@@ -95,60 +97,72 @@ a:hover {
   color: var(--text-muted);
 }
 
-/* ========== Hero 首屏 ========== */
+/* ========== Hero 首屏 · 左对齐身份陈述 + 状态卡 ========== */
 .hero {
   min-height: calc(100dvh - 64px);
   display: flex;
   align-items: center;
-  padding: 80px 0;
+  padding: 72px 0;
 }
 
-.hero-inner {
-  text-align: center;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
 }
 
 .avatar-photo {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
-  margin: 0 auto 28px;
-  border: 3px solid var(--surface);
-  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  border: 1px solid var(--border);
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin: 0 0 12px;
+.identity-handle {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0 0 4px;
+}
+
+.identity-role {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  font-weight: 750;
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  font-weight: 700;
   margin: 0 0 20px;
+  max-width: 15ch;
 }
 
 .hero-sub {
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
   margin: 0 0 32px;
-}
-
-.hero-sub strong {
-  color: var(--text);
+  max-width: 46ch;
 }
 
 .hero-actions {
   display: flex;
   gap: 12px;
-  justify-content: center;
   flex-wrap: wrap;
 }
 
@@ -157,14 +171,10 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: 11px 22px;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-primary {
@@ -178,7 +188,7 @@ a:hover {
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   border: 1px solid var(--border);
   color: var(--text);
 }
@@ -186,6 +196,84 @@ a:hover {
 .btn-ghost:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* 状态卡 —— 页面唯一的视觉焦点，用运维系统语言构成身份叙事 */
+.status-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.status-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-green);
+  flex: 0 0 8px;
+}
+
+.status-state {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.status-list {
+  margin: 0;
+  padding: 8px 20px;
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.status-row:last-child {
+  border-bottom: none;
+}
+
+.status-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.status-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.verified-mark {
+  color: var(--status-green);
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.status-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
 /* ========== 通用区块 ========== */
@@ -199,20 +287,23 @@ a:hover {
 }
 
 .section-title {
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0 0 32px;
+  padding-left: 18px;
+  position: relative;
 }
 
-.section-title::after {
+.section-title::before {
   content: "";
-  display: block;
-  width: 36px;
-  height: 3px;
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.18em;
+  width: 3px;
   background: var(--accent);
   border-radius: 2px;
-  margin-top: 12px;
 }
 
 /* ========== 关于我 ========== */
@@ -253,50 +344,46 @@ a:hover {
   font-size: 0.85rem;
 }
 
-/* ========== 项目 ========== */
+/* ========== 项目 · 变更记录式 ========== */
 .project-list {
   display: grid;
-  gap: 16px;
+  gap: 0;
+  border-top: 1px solid var(--border);
 }
 
 .project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 26px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.project-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .project-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.1rem;
+  margin: 0 0 10px;
+  font-size: 1.12rem;
+  font-weight: 600;
 }
 
 .project-card p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  max-width: 62ch;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .tag {
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 500;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
 }
 
 .project-links {
@@ -313,11 +400,9 @@ a:hover {
 
 /* ========== 教育经历 ========== */
 .edu-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 26px;
-  box-shadow: var(--shadow);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
 }
 
 .edu-head {
@@ -326,18 +411,19 @@ a:hover {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .edu-head h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .edu-period {
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
 }
 
 .edu-major {
@@ -398,76 +484,66 @@ a:hover {
   margin: 0;
 }
 
-/* ========== 技能分组（运维层次） ========== */
+/* ========== 技能分组 · 配置清单式 ========== */
 .skill-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
 }
 
 .skill-group {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  padding: 24px 26px 8px;
+  border-left: 1px solid var(--border);
 }
 
-.skill-group:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+.skill-group:first-child {
+  border-left: none;
+  padding-left: 0;
 }
 
 .group-head {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: baseline;
+  gap: 10px;
   margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
 }
 
 .group-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 10px;
-  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--accent);
-  font-size: 1.25rem;
-  line-height: 1;
 }
 
 .group-head h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
 
 .group-desc {
-  margin: 2px 0 0;
+  margin: 0;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .group-items {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 14px;
 }
 
 .group-items li {
   display: grid;
-  gap: 2px;
+  gap: 3px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
 }
 
 .item-name {
-  font-size: 0.94rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--text);
 }
 
@@ -501,7 +577,6 @@ a:hover {
 .image-thumb:hover,
 .cert-thumb:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 
 .image-thumb img {
@@ -542,37 +617,38 @@ a:hover {
 .cert-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  gap: 28px;
   align-items: center;
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
+  padding: 20px;
 }
 
 .cert-thumb img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--border);
 }
 
 .cert-info h3 {
-  margin: 8px 0 14px;
-  font-size: 1.05rem;
-  line-height: 1.4;
+  margin: 10px 0 16px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .cert-badge {
   display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--status-green);
+  padding: 0;
+}
+
+.cert-badge::before {
+  content: "● ";
 }
 
 .cert-meta {
@@ -588,20 +664,23 @@ a:hover {
 
 .cert-meta dt {
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
 }
 
 .cert-meta dd {
   margin: 0;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text);
 }
 
 .cert-verify {
   display: inline-block;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
 }
 
 /* ========== 图片灯箱预览 ========== */
@@ -656,6 +735,17 @@ a:hover {
   margin: 0;
 }
 
+@media (max-width: 880px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .status-card {
+    max-width: 460px;
+  }
+}
+
 @media (max-width: 640px) {
   .cert-card {
     grid-template-columns: 1fr;
@@ -663,27 +753,41 @@ a:hover {
 
   .skill-groups {
     grid-template-columns: 1fr;
+    border-top: none;
+  }
+
+  .skill-group {
+    border-left: none;
+    padding: 20px 0 8px;
   }
 }
 
 /* ========== 响应式适配 ========== */
 @media (max-width: 600px) {
   .section {
-    padding: 60px 0;
+    padding: 54px 0;
   }
 
   .nav-links {
-    gap: 14px;
-    font-size: 0.85rem;
+    gap: 12px;
+    font-size: 0.8rem;
   }
 
   .hero {
     min-height: auto;
-    padding: 64px 0;
+    padding: 56px 0;
+  }
+
+  .hero h1 {
+    max-width: none;
   }
 
   .project-card {
-    padding: 20px;
+    padding: 22px 0;
+  }
+
+  .status-row {
+    grid-template-columns: 72px minmax(0, 1fr);
   }
 }
 
