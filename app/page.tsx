@@ -83,6 +83,53 @@ const certifications = [
   },
 ];
 
+// 实验记录 —— 想放截图时，把图片放进 public/images/，再把 image 填成 "/images/文件名.png" 即可。
+// image 留空 "" 时显示占位槽位，填了路径就自动显示截图（点击可放大）。
+const labNotes = [
+  {
+    code: "lab/01",
+    title: "Linux 环境与服务管理",
+    desc: "在 WSL 里搭环境，练服务管理、进程与日志排查。",
+    tag: "Linux",
+    image: "",
+  },
+  {
+    code: "lab/02",
+    title: "Shell 脚本与 Ansible",
+    desc: "写自动化脚本，用 Ansible 做批量配置。",
+    tag: "Automation",
+    image: "",
+  },
+  {
+    code: "lab/03",
+    title: "Docker 镜像与容器",
+    desc: "构建镜像、容器运行、端口映射与数据卷。",
+    tag: "Docker",
+    image: "",
+  },
+  {
+    code: "lab/04",
+    title: "Kubernetes 部署实践",
+    desc: "配 Deployment、Service，看副本伸缩与服务暴露。",
+    tag: "K8s",
+    image: "",
+  },
+  {
+    code: "lab/05",
+    title: "Redis 数据结构与持久化",
+    desc: "练常用数据结构，验证 RDB / AOF 持久化。",
+    tag: "Redis",
+    image: "",
+  },
+  {
+    code: "lab/06",
+    title: "Kafka + Spark 流式处理",
+    desc: "搭消息链路，做流式计算与结果输出。",
+    tag: "Streaming",
+    image: "",
+  },
+];
+
 const intro = [
   "你好，我是胡宏励，一名运维 / SRE / 大数据运维方向的实习生，目前就读于大连海洋大学，生活在大连。",
   "我熟悉 Linux 系统与常用运维命令，了解 Docker、Kubernetes 容器化部署，接触过 Redis、Kafka、Spark Streaming 等数据与中间件技术，也在持续补全自动化运维方面的知识。",
@@ -109,6 +156,7 @@ export default function Home() {
             <a href="#about">关于</a>
             <a href="#skills">技能</a>
             <a href="#projects">项目</a>
+            <a href="#labs">实验</a>
             <a href="#certs">证书</a>
             <a href="#education">教育</a>
             <a href="#contact">联系</a>
@@ -247,7 +295,45 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="certs" className="section section-soft" aria-labelledby="certs-title">
+        <section id="labs" className="section section-soft" aria-labelledby="labs-title">
+          <div className="container">
+            <h2 id="labs-title" className="section-title">实验记录</h2>
+            <p className="labs-intro">动手跑过的环境，比清单更能说明问题。截图位随你喜欢往里填。</p>
+            <div className="lab-grid">
+              {labNotes.map((lab) => (
+                <article className="lab-card" key={lab.code}>
+                  <div className="lab-head">
+                    <span className="lab-code">{lab.code}</span>
+                    <span className="lab-tag">{lab.tag}</span>
+                  </div>
+                  {lab.image ? (
+                    <button
+                      type="button"
+                      className="lab-shot"
+                      onClick={() => setLightbox(lab.image)}
+                      aria-label={`放大查看 ${lab.title} 截图`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={lab.image} alt={`${lab.title} 实验截图`} loading="lazy" />
+                      <span className="zoom-hint">点击放大</span>
+                    </button>
+                  ) : (
+                    <div className="lab-placeholder" aria-label={`${lab.title} 截图位，待补充`}>
+                      <span className="ph-frame" aria-hidden="true"></span>
+                      <span className="ph-text">截图待补充</span>
+                    </div>
+                  )}
+                  <div className="lab-meta">
+                    <h3>{lab.title}</h3>
+                    <p>{lab.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="certs" className="section" aria-labelledby="certs-title">
           <div className="container">
             <h2 id="certs-title" className="section-title">证书与资质</h2>
             <div className="cert-grid">

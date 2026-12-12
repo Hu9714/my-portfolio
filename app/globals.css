@@ -607,6 +607,114 @@ a:hover {
   opacity: 1;
 }
 
+/* ========== 实验记录 · lab log ========== */
+.labs-intro {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: -16px 0 28px;
+  padding-left: 18px;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.lab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lab-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* 占位槽位：空着也像有意为之，不是破图 */
+.lab-placeholder {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.ph-frame {
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+.ph-text {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  padding: 0 8px;
+  z-index: 1;
+}
+
+/* 已填截图的槽位 */
+.lab-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: zoom-in;
+}
+
+.lab-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.lab-meta {
+  padding: 14px 16px 16px;
+}
+
+.lab-meta h3 {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.lab-meta p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
 /* ========== 证书专区 ========== */
 .cert-grid {
   display: grid;
