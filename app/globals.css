@@ -494,6 +494,84 @@ a:hover {
   margin-top: 12px !important;
 }
 
+/* ========== 生活一角 ========== */
+.life-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.life-copy {
+  padding-left: 18px;
+  border-left: 3px solid var(--accent);
+}
+
+.life-line {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text);
+}
+
+.life-accent {
+  color: var(--accent);
+}
+
+.life-note {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 24px 0 0;
+  max-width: 44ch;
+}
+
+.life-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.life-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.life-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: zoom-in;
+}
+
+.life-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+@media (max-width: 760px) {
+  .life-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 /* ========== 联系 ========== */
 .contact-intro {
   color: var(--text-muted);

@@ -49,6 +49,15 @@ const skillGroups = [
       { name: "Python / Git / WSL", detail: "开发基础与工具链" },
     ],
   },
+  {
+    title: "云平台",
+    code: "04",
+    desc: "AWS 与阿里云实操经验",
+    items: [
+      { name: "AWS", detail: "VPC / 子网规划、公有与私有子网配置" },
+      { name: "阿里云 ECS", detail: "服务器部署、公网访问、留言板上线" },
+    ],
+  },
 ];
 
 const projects = [
@@ -126,10 +135,10 @@ const labNotes = [
   },
   {
     code: "lab/02",
-    title: "Shell 脚本与 Ansible",
-    desc: "写自动化脚本，用 Ansible 做批量配置。",
-    tag: "Automation",
-    image: "",
+    title: "AWS VPC 网络规划",
+    desc: "在 AWS 上划分子网，配置公有与私有子网。",
+    tag: "AWS",
+    image: "/images/aws-vpc.jpg",
   },
   {
     code: "lab/03",
@@ -163,8 +172,8 @@ const labNotes = [
 
 const intro = [
   "你好，我是胡宏励，一名运维 / SRE / 大数据运维方向的实习生，目前就读于大连海洋大学，生活在大连。",
-  "我熟悉 Linux 系统与常用运维命令，了解 Docker、Kubernetes 容器化部署，接触过 Redis、Kafka、Spark Streaming 等数据与中间件技术，也在持续补全自动化运维方面的知识。",
-  "我喜欢把实验和排错过程整理成文档，沉淀可复用的经验，期待在实践中不断成长。",
+  "我熟悉 Linux 系统与常用运维命令，了解 Docker、Kubernetes 容器化部署，接触过 Redis、Kafka、Spark Streaming 等数据与中间件技术；也在 AWS 和阿里云上动手配置过 VPC 网络与云服务器，把项目真正跑到了公网。",
+  "课余喜欢打篮球，拿过校内比赛的冠军。我习惯把实验和排错过程整理成文档，沉淀可复用的经验——做事认真，也保持对生活的热情。",
 ];
 
 const education = {
@@ -190,6 +199,7 @@ export default function Home() {
             <a href="#labs">实验</a>
             <a href="#certs">证书</a>
             <a href="#education">教育</a>
+            <a href="#life">生活</a>
             <a href="#contact">联系</a>
           </div>
         </div>
@@ -239,7 +249,7 @@ export default function Home() {
                 </div>
                 <div className="status-row">
                   <dt>focus</dt>
-                  <dd>Linux · K8s · 流式数据</dd>
+                  <dd>Linux · K8s · 云平台</dd>
                 </div>
                 <div className="status-row">
                   <dt>cert</dt>
@@ -430,6 +440,35 @@ export default function Home() {
               <p>{education.courses}</p>
               <p className="edu-note">{education.note}</p>
             </article>
+          </div>
+        </section>
+
+        <section id="life" className="section" aria-labelledby="life-title">
+          <div className="container">
+            <h2 id="life-title" className="section-title">生活一角</h2>
+            <div className="life-grid">
+              <div className="life-copy">
+                <p className="life-line">球场上的冠军，</p>
+                <p className="life-line">和机房里的耐心，</p>
+                <p className="life-line life-accent">是同一个人的两面。</p>
+                <p className="life-note">喜欢篮球，喜欢流汗后那种痛快的踏实感。保持运动的习惯，也保持把事情做好的劲头——这两件事，其实是一回事。</p>
+                <div className="life-tags">
+                  <span>篮球</span>
+                  <span>校内赛冠军</span>
+                  <span>保持热爱</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="life-photo"
+                onClick={() => setLightbox("/images/daily-basketball.webp")}
+                aria-label="放大查看篮球获奖照片"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/daily-basketball.webp" alt="篮球场上手捧冠军奖杯" loading="lazy" />
+                <span className="zoom-hint">点击放大</span>
+              </button>
+            </div>
           </div>
         </section>
 
