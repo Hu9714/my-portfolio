@@ -53,12 +53,19 @@ const skillGroups = [
 
 const projects = [
   {
-    title: "基于 Docker + K8s 的服务部署与环境管理实践",
+    title: "容器化网页留言板",
+    feature: true,
     description:
-      "在 WSL/Linux 环境下搭建实验环境，使用 Docker 完成应用镜像打包与容器化部署；通过 Kubernetes 部署多实例应用，配置 Deployment 与 Service，理解副本伸缩与服务暴露流程，并整理部署文档与常见问题记录。",
-    tags: ["Linux", "Docker", "Kubernetes", "Shell", "Git"],
+      "我的第一个完整小项目。Flask 做后端业务、Redis 存留言数据、Nginx 反向代理对外提供访问。先用 docker run 手动部署，再用 Docker Compose 单机编排；部署后继续迭代新增业务功能，完整走过容器镜像、自定义网络、数据卷，以及开发与生产环境的差异。最后部署到阿里云 ECS，公网可访问。",
+    tags: ["Flask", "Redis", "Nginx", "Docker", "Docker Compose", "阿里云 ECS"],
+    flow: [
+      { step: "业务", value: "Flask + Redis + Nginx" },
+      { step: "部署", value: "docker run → Compose 编排" },
+      { step: "上线", value: "阿里云 ECS · 公网可访问" },
+    ],
     images: [
-      { src: "/images/redis-lab.png", alt: "Linux 环境下的服务部署实验截图" },
+      { src: "/images/messageboard-compose.png", alt: "Docker Compose 启动后三个容器运行状态与自定义网络" },
+      { src: "/images/aliyun-ecs.png", alt: "阿里云 ECS 服务器运行实例详情" },
     ],
   },
   {
@@ -77,9 +84,33 @@ const certifications = [
     name: "Red Hat Certified System Administrator (RHCSA)",
     issuer: "Red Hat",
     date: "2026-04-29",
-    id: "260-056-148",
+    detail: "证书编号 260-056-148",
     image: "/images/rhcsa-cert.png",
     verify: "https://www.credly.com/badges/e3a661ae-1b26-418e-adf7-3aa2af6faa3f",
+  },
+  {
+    name: "全国大学生数学竞赛 · 非数学A类 国家三等奖",
+    issuer: "第十七届 · 中国数学会",
+    date: "2025-12",
+    detail: "编号 CMS（辽）F20251417",
+    image: "/images/award-math-national-3rd.jpg",
+    verify: "",
+  },
+  {
+    name: "全国大学生数学竞赛 · 非数学A类 省级二等奖",
+    issuer: "第十七届 · 辽宁省数学学会",
+    date: "2025-12",
+    detail: "指导教师 孙华",
+    image: "/images/award-math-province-2nd.jpg",
+    verify: "",
+  },
+  {
+    name: "大连市大学生数学竞赛 · 理工类 市三等奖",
+    issuer: "第三十二届 · 大连市数学学会",
+    date: "2025-06",
+    detail: "指导教师 齐丽岩",
+    image: "/images/award-math-city-3rd.jpg",
+    verify: "",
   },
 ];
 
@@ -264,9 +295,22 @@ export default function Home() {
             <h2 id="projects-title" className="section-title">项目经历</h2>
             <div className="project-list">
               {projects.map((project) => (
-                <article className="project-card" key={project.title}>
-                  <h3>{project.title}</h3>
+                <article className={`project-card${project.feature ? " project-feature" : ""}`} key={project.title}>
+                  <div className="project-head">
+                    {project.feature && <span className="feature-flag">第一个完整项目</span>}
+                    <h3>{project.title}</h3>
+                  </div>
                   <p>{project.description}</p>
+                  {project.flow && (
+                    <dl className="project-flow">
+                      {project.flow.map((item) => (
+                        <div key={item.step}>
+                          <dt>{item.step}</dt>
+                          <dd>{item.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                   <div className="tags">
                     {project.tags.map((tag) => (
                       <span className="tag" key={tag}>{tag}</span>
@@ -338,7 +382,7 @@ export default function Home() {
             <h2 id="certs-title" className="section-title">证书与资质</h2>
             <div className="cert-grid">
               {certifications.map((cert) => (
-                <article className="cert-card" key={cert.id}>
+                <article className="cert-card" key={cert.name}>
                   <button
                     type="button"
                     className="cert-thumb"
@@ -353,18 +397,20 @@ export default function Home() {
                     <span className="cert-badge">已获得</span>
                     <h3>{cert.name}</h3>
                     <dl className="cert-meta">
-                      <div><dt>签发机构</dt><dd>{cert.issuer}</dd></div>
-                      <div><dt>签发日期</dt><dd>{cert.date}</dd></div>
-                      <div><dt>证书编号</dt><dd>{cert.id}</dd></div>
+                      <div><dt>颁发</dt><dd>{cert.issuer}</dd></div>
+                      <div><dt>日期</dt><dd>{cert.date}</dd></div>
+                      <div><dt>备注</dt><dd>{cert.detail}</dd></div>
                     </dl>
-                    <a
-                      className="cert-verify"
-                      href={cert.verify}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      官方验证 ↗
-                    </a>
+                    {cert.verify && (
+                      <a
+                        className="cert-verify"
+                        href={cert.verify}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        官方验证 ↗
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}

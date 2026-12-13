@@ -356,10 +356,27 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
 .project-card h3 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 1.12rem;
   font-weight: 600;
+}
+
+.feature-flag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 8px;
 }
 
 .project-card p {
@@ -368,6 +385,40 @@ a:hover {
   font-size: 0.94rem;
   line-height: 1.7;
   max-width: 62ch;
+}
+
+.project-feature p {
+  color: var(--text);
+}
+
+/* 旗舰项目的技术链路：键值对像配置一样呈现 */
+.project-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-flow > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.project-flow dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.project-flow dd {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text);
+  font-weight: 500;
 }
 
 .tags {
@@ -723,21 +774,41 @@ a:hover {
 }
 
 .cert-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  overflow: hidden;
+}
+
+.cert-thumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 190px;
+  padding: 14px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+  cursor: zoom-in;
 }
 
 .cert-thumb img {
   display: block;
-  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.cert-card .zoom-hint {
+  bottom: 20px;
+}
+
+.cert-info {
+  padding: 18px 20px 20px;
 }
 
 .cert-info h3 {
