@@ -1,10 +1,11 @@
 node_modules/
+dist/
 .next/
 out/
 build/
 *.tsbuildinfo
-next-env.d.ts
-.env*.local
+vite.config.js
+vite.config.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
